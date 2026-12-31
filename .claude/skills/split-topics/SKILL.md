@@ -17,7 +17,8 @@ a document, ask which one.
 Pick a short folder name for the document, such as `aci-ch03-fabric-init`. Put all
 working files in `playground/<document>/_work/`.
 
-Extract the text page by page. Use `pdftotext -layout file.pdf text.txt` if it is
+Extract the text page by page, as UTF-8 so that bullets, quotes and symbols survive.
+Use `pdftotext -enc UTF-8 -layout file.pdf text.txt` if it is
 installed (pages are separated by form feeds), otherwise the `pypdfium2` Python
 library. If the pages have no text, the PDF is scanned: tell the user and stop.
 
@@ -26,8 +27,12 @@ or headings alone misses material and misjudges how long each part is.
 
 Watch for these, especially in printouts of web pages:
 
-- Headers, footers and watermarks are not content. Ignore them.
+- Headers, footers and watermarks are not content. Leave them out. If you trim them by
+  cutting the page margins (`-margint`, `-marginb`), compare the result with the
+  untrimmed text. A margin that is too wide also cuts real lines at the top or bottom.
 - A line cut off at the bottom of a page may repeat in full on the next. Keep one copy.
+- A sentence or heading half hidden at a page break may be missing or scrambled on both
+  pages. Check the page images and restore it by hand.
 - Use the PDF page number (1 = first page of the file). Printed page numbers in the
   book may differ.
 - Commands, code and tables can come out scrambled. Check them against the page image.
