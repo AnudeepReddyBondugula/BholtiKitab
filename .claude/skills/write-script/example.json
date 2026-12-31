@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "document": "coffee-shop-guide",
+  "topic": "01-taking-orders",
+  "title": "How a Coffee Order Moves",
+  "scenes": [
+    {
+      "id": "s01",
+      "type": "title",
+      "narration": "Ten people want coffee, and there is one barista. How does nobody's order get lost? Let's follow one cup from start to finish.",
+      "sourcePages": [1],
+      "added": [],
+      "screen": {
+        "heading": "How a Coffee Order Moves",
+        "subheading": "From the queue to your cup"
+      }
+    },
+    {
+      "id": "s02",
+      "type": "diagram",
+      "narration": "Look at the top box. You talk only to the cashier. The cashier passes your order down to the barista, and never makes the drink. That split matters, because the queue keeps moving while the milk is still heating.",
+      "sourcePages": [2],
+      "added": [],
+      "screen": {
+        "heading": "Two people, two jobs",
+        "boxes": [
+          { "id": "customer", "label": "Customer", "row": 1 },
+          { "id": "cashier", "label": "Cashier", "row": 2 },
+          { "id": "barista", "label": "Barista", "row": 3 }
+        ],
+        "arrows": [
+          { "from": "customer", "to": "cashier", "label": "asks", "style": "arrow" },
+          { "from": "cashier", "to": "barista", "label": "order", "style": "arrow" }
+        ]
+      }
+    },
+    {
+      "id": "s03",
+      "type": "code-walkthrough",
+      "narration": "Here is the same idea in Python. The first line makes an empty list, which is our queue. The next line adds an order at the end. The last line takes one from the front, so the person who came first is served first.",
+      "sourcePages": [2, 3],
+      "added": [],
+      "screen": {
+        "heading": "A queue in three lines",
+        "language": "python",
+        "code": "orders = []\norders.append(\"latte\")\nnext_order = orders.pop(0)",
+        "highlights": [
+          { "lines": [1], "note": "Start with an empty queue" },
+          { "lines": [2], "note": "Join at the end" },
+          { "lines": [3], "note": "Serve from the front" }
+        ]
+      }
+    },
+    {
+      "id": "s04",
+      "type": "key-points",
+      "narration": "Two things break this. If nobody writes the name on the cup, two lattes look the same. And if the barista picks orders at random, someone waits forever. It is like a bus stop with no line.",
+      "sourcePages": [3],
+      "added": ["Bus stop comparison"],
+      "screen": {
+        "heading": "What goes wrong",
+        "points": ["No name on the cup", "Orders served at random"]
+      }
+    },
+    {
+      "id": "s05",
+      "type": "recap",
+      "narration": "So, one person takes orders, another makes them, and a queue keeps it fair. Next time you wait for coffee, watch how the cups line up.",
+      "sourcePages": [1, 2, 3],
+      "added": [],
+      "screen": {
+        "heading": "Remember",
+        "points": ["Split taking and making", "Serve in order", "Label every cup"]
+      }
+    }
+  ]
+}

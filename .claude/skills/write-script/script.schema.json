@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BholtiKitab video script",
+  "description": "One video script: a list of scenes that the video templates can fill in without guessing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "document", "topic", "title", "scenes"],
+  "properties": {
+    "version": { "const": 1 },
+    "document": { "$ref": "#/$defs/folderName" },
+    "topic": { "$ref": "#/$defs/folderName" },
+    "title": { "$ref": "#/$defs/heading" },
+    "scenes": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/scene" }
+    }
+  },
+  "$defs": {
+    "folderName": {
+      "description": "Folder name: lowercase letters, digits and hyphens.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "text": {
+      "description": "Text that is not empty.",
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "heading": {
+      "description": "1 to 8 words.",
+      "type": "string",
+      "pattern": "^\\s*\\S+(\\s+\\S+){0,7}\\s*$"
+    },
+    "tenWords": {
+      "description": "1 to 10 words.",
+      "type": "string",
+      "pattern": "^\\s*\\S+(\\s+\\S+){0,9}\\s*$"
+    },
+    "label": {
+      "description": "1 to 4 words.",
+      "type": "string",
+      "pattern": "^\\s*\\S+(\\s+\\S+){0,3}\\s*$"
+    },
+    "points": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/tenWords" }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "narration", "sourcePages", "added", "screen"],
+      "properties": {
+        "id": {
+          "description": "Scene id such as s01.",
+          "type": "string",
+          "pattern": "^s[0-9]{2}$"
+        },
+        "type": {
+          "enum": ["title", "key-points", "code-walkthrough", "diagram", "recap"]
+        },
+        "narration": { "$ref": "#/$defs/text" },
+        "sourcePages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "added": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "screen": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "title" } } },
+          "then": { "properties": { "screen": { "$ref": "#/$defs/titleScreen" } } }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "enum": ["key-points", "recap"] } } },
+          "then": { "properties": { "screen": { "$ref": "#/$defs/pointsScreen" } } }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "code-walkthrough" } } },
+          "then": { "properties": { "screen": { "$ref": "#/$defs/codeScreen" } } }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "diagram" } } },
+          "then": { "properties": { "screen": { "$ref": "#/$defs/diagramScreen" } } }
+        }
+      ]
+    },
+    "titleScreen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading"],
+      "properties": {
+        "heading": { "$ref": "#/$defs/heading" },
+        "subheading": {
+          "description": "1 to 12 words.",
+          "type": "string",
+          "pattern": "^\\s*\\S+(\\s+\\S+){0,11}\\s*$"
+        }
+      }
+    },
+    "pointsScreen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "points"],
+      "properties": {
+        "heading": { "$ref": "#/$defs/heading" },
+        "points": { "$ref": "#/$defs/points" }
+      }
+    },
+    "codeScreen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "language", "code", "highlights"],
+      "properties": {
+        "heading": { "$ref": "#/$defs/heading" },
+        "language": { "$ref": "#/$defs/text" },
+        "code": {
+          "description": "1 to 15 lines of code, with \\n between lines.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\n]*(\\n[^\\n]*){0,14}$"
+        },
+        "highlights": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lines", "note"],
+            "properties": {
+              "lines": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": { "type": "integer", "minimum": 1 }
+              },
+              "note": { "$ref": "#/$defs/tenWords" }
+            }
+          }
+        }
+      }
+    },
+    "diagramScreen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heading", "boxes", "arrows"],
+      "properties": {
+        "heading": { "$ref": "#/$defs/heading" },
+        "boxes": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "row"],
+            "properties": {
+              "id": { "$ref": "#/$defs/folderName" },
+              "label": { "$ref": "#/$defs/label" },
+              "row": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "arrows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "style"],
+            "properties": {
+              "from": { "$ref": "#/$defs/folderName" },
+              "to": { "$ref": "#/$defs/folderName" },
+              "label": { "$ref": "#/$defs/label" },
+              "style": { "enum": ["arrow", "line"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
