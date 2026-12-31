@@ -54,7 +54,7 @@ Chapters 1 to 5 get one topic from PDF to narrated video. Chapters 6 to 10 turn 
 | 1. Set up the project | CLAUDE.md | Standing instructions | Done |
 | 2. Split a document | Skills | Breaking work into small tasks | Done |
 | 3. Write notes and script | Skills | Structured output the next step can read | Done |
-| 4. Make the first video | Skills with scripts | When to use code instead of an agent | Not started |
+| 4. Make the first video | Skills with scripts | When to use code instead of an agent | Done |
 | 5. Add the voice | MCPs | Giving an agent outside tools | Not started |
 | 6. One agent per task | Subagents | Small context, handoffs, a reviewer | Not started |
 | 7. Add automatic checks | Hooks | Guardrails and human approval | Not started |
