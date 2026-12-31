@@ -1,0 +1,30 @@
+# Working files made by agents (topic files, notes, scripts, audio, videos)
+playground/
+
+# Installed packages
+node_modules/
+
+# API keys and other secrets
+.env
+.env.*
+*.env
+
+# Source documents
+*.pdf
+
+# Audio
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.opus
+*.flac
+
+# Video
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
