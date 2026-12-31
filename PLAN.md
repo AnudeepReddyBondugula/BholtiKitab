@@ -51,9 +51,9 @@ Chapters 1 to 5 get one topic from PDF to narrated video. Chapters 6 to 10 turn 
 
 | Chapter | Claude feature | Agentic idea learned | Status |
 | --- | --- | --- | --- |
-| 1. Set up the project | CLAUDE.md | Standing instructions | Not started |
-| 2. Split a document | Skills | Breaking work into small tasks | Not started |
-| 3. Write notes and script | Skills | Structured output the next step can read | Not started |
+| 1. Set up the project | CLAUDE.md | Standing instructions | Done |
+| 2. Split a document | Skills | Breaking work into small tasks | Done |
+| 3. Write notes and script | Skills | Structured output the next step can read | Done |
 | 4. Make the first video | Skills with scripts | When to use code instead of an agent | Not started |
 | 5. Add the voice | MCPs | Giving an agent outside tools | Not started |
 | 6. One agent per task | Subagents | Small context, handoffs, a reviewer | Not started |
@@ -214,8 +214,8 @@ Bundle the skills, subagents, hooks and MCP setup into one plugin.
 
 ## Decisions still open
 
-- [ ] Confirm the first five scene types: title, key points, code walkthrough, diagram, recap (before chapter 4)
-- [ ] Choose the first test chapter from the O’Reilly book (before chapter 2)
+- [x] Confirm the first five scene types: title, key points, code walkthrough, diagram, recap (before chapter 4)
+- [x] Choose the first test chapter from the O’Reilly book (before chapter 2)
 - [ ] Choose the voice service and the narration language or accent (chapter 5)
 - [ ] Decide where finished videos are stored, since large files don’t belong in the GitHub repo (chapter 4)
 
