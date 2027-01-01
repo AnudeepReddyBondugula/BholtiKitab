@@ -55,7 +55,7 @@ Chapters 1 to 5 get one topic from PDF to narrated video. Chapters 6 to 10 turn 
 | 2. Split a document | Skills | Breaking work into small tasks | Done |
 | 3. Write notes and script | Skills | Structured output the next step can read | Done |
 | 4. Make the first video | Skills with scripts | When to use code instead of an agent | Done |
-| 5. Add the voice | MCPs | Giving an agent outside tools | Not started |
+| 5. Add the voice | MCPs | Giving an agent outside tools | Done |
 | 6. One agent per task | Subagents | Small context, handoffs, a reviewer | Not started |
 | 7. Add automatic checks | Hooks | Guardrails and human approval | Not started |
 | 8. Add study material | Skills and subagents | Independent branches from one source | Not started |
@@ -216,8 +216,8 @@ Bundle the skills, subagents, hooks and MCP setup into one plugin.
 
 - [x] Confirm the first five scene types: title, key points, code walkthrough, diagram, recap (before chapter 4)
 - [x] Choose the first test chapter from the O’Reilly book (before chapter 2)
-- [ ] Choose the voice service and the narration language or accent (chapter 5)
-- [ ] Decide where finished videos are stored, since large files don’t belong in the GitHub repo (chapter 4)
+- [x] Choose the voice service and the narration language or accent (chapter 5): Kokoro, a free open model, with the American English voice `af_heart`
+- [x] Decide where finished videos are stored, since large files don’t belong in the GitHub repo (chapter 4): download each video to my computer
 
 * [ ] Choose where to keep downloaded notes and approved scripts, since the public repo can’t hold them (before chapter 9)
 
