@@ -3,7 +3,7 @@ import { useCurrentFrame } from "remotion";
 import { Appear, Heading, Lines, Page, useAppear } from "../parts";
 import { fitGroup, textWidth } from "../text";
 import { accent, contentWidth, theme } from "../theme";
-import { revealAt } from "../timing";
+import type { Reveal } from "../timing";
 import type { CodeScreen } from "../types";
 
 const { sizes, weights, spacing, colors, fonts, lineHeight } = theme;
@@ -45,7 +45,7 @@ const Band: React.FC<{ at: number; color: string; active: boolean }> = ({ at, co
   );
 };
 
-export const CodeScene: React.FC<{ screen: CodeScreen; length: number }> = ({ screen, length }) => {
+export const CodeScene: React.FC<{ screen: CodeScreen; reveal: Reveal }> = ({ screen, reveal }) => {
   const frame = useCurrentFrame();
   const lines = screen.code.replace(/\t/g, "    ").split("\n");
   const top = spacing.top + HEADING + 24;
@@ -55,7 +55,7 @@ export const CodeScene: React.FC<{ screen: CodeScreen; length: number }> = ({ sc
   const panelHeight = codeHeight + 2 * PADDING;
   const panelTop = top + (panelMax - panelHeight) * 0.4;
   const noteTop = Math.min(theme.height - NOTE - 40, panelTop + panelHeight + 60);
-  const starts = screen.highlights.map((_, i) => revealAt(i, screen.highlights.length, length, 0.15, 0.75));
+  const starts = reveal(screen.highlights.map((h) => h.note), { from: 0.15, to: 0.75 });
   const active = starts.filter((s) => frame >= s).length - 1;
   const notes = fitGroup(screen.highlights.map((h) => h.note), { width: contentWidth - 70, height: NOTE, max: sizes.note, weight: weights.normal, maxLines: 2 });
   return (

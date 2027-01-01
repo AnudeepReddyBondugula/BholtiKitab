@@ -11,8 +11,11 @@ export type CodeScreen = {
 };
 export type DiagramScreen = { heading: string; boxes: Box[]; arrows: Arrow[] };
 
+// Added by render.mjs from audio/timings.json. It is not part of script.json.
+export type SceneAudio = { file: string; seconds: number; sentences: { start: number; text: string }[] };
+
 type Base = { id: string; narration: string; sourcePages: number[]; added: string[] };
-export type Scene = Base &
+export type Scene = Base & { audio?: SceneAudio } &
   (
     | { type: "title"; screen: TitleScreen }
     | { type: "key-points" | "recap"; screen: PointsScreen }

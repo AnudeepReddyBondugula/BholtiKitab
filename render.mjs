@@ -5,6 +5,7 @@
 //   node render.mjs <topic folder> --time     renders one scene and estimates the full time
 //   node render.mjs <topic folder>            the full video, as <topic folder>/video.mp4
 //
+// If the voice tool made <topic folder>/audio/, the video gets sound and follows its timing.
 // Every run checks script.json first. Any problem stops it with a message and exit code 1.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync } from "node:fs";
@@ -33,6 +34,22 @@ if (check.error) stop(`Could not run the script checker: ${check.error.message}`
 if (check.status !== 0) stop("script.json did not pass the check above. Fix it and run this again.");
 const script = JSON.parse(readFileSync(scriptPath, "utf8"));
 
+// ---- Audio ----
+// The voice tool writes audio/timings.json. Without it the video is silent, and the length of
+// each scene is an estimate. The audio is added to the script in memory only.
+const audioFolder = join(topic, "audio");
+const hasAudio = existsSync(join(audioFolder, "timings.json"));
+if (hasAudio) {
+  const timings = JSON.parse(readFileSync(join(audioFolder, "timings.json"), "utf8"));
+  const old = script.scenes.filter((s) => timings[s.id]?.narration !== s.narration || !existsSync(join(audioFolder, `${s.id}.wav`)));
+  if (old.length) stop(`The audio does not match script.json in ${old.map((s) => s.id).join(", ")}. Make the narration again with the voice tool.`);
+  for (const scene of script.scenes) {
+    const { seconds, sentences } = timings[scene.id];
+    scene.audio = { file: `${scene.id}.wav`, seconds, sentences };
+  }
+}
+console.log(hasAudio ? "Audio: found for every scene" : "Audio: none, so the video will be silent");
+
 // ---- Tools ----
 // Uses the installed Chrome, so nothing is downloaded. The "headless shell" version is two to
 // three times faster than full Chrome. On another computer, set VIDEO_CHROME_PATH to one.
@@ -51,11 +68,11 @@ process.on("exit", () => rmSync(work, { recursive: true, force: true }));
 const shared = { browserExecutable, logLevel: "error" };
 // One browser for all the small steps. The full render opens its own.
 let puppeteerInstance;
-const video = { ...shared, codec: "h264", colorSpace: "bt709", muted: true, concurrency: cpus().length };
+const video = { ...shared, codec: "h264", colorSpace: "bt709", muted: !hasAudio, concurrency: cpus().length };
 
 try {
   console.log("Preparing the templates...");
-  const serveUrl = await bundler.bundle({ entryPoint: join(root, "templates/index.tsx"), outDir: join(work, "bundle"), enableCaching: false });
+  const serveUrl = await bundler.bundle({ entryPoint: join(root, "templates/index.tsx"), outDir: join(work, "bundle"), enableCaching: false, publicDir: hasAudio ? audioFolder : null });
   puppeteerInstance = await renderer.openBrowser("chrome", shared);
   const select = (id, inputProps) => renderer.selectComposition({ ...shared, puppeteerInstance, serveUrl, id, inputProps });
 

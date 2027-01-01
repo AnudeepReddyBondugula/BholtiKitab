@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "voice": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--script", "voice/server.py"]
+    }
+  }
+}

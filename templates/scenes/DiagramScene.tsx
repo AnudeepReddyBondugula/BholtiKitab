@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { layoutDiagram, type PlacedLink } from "../diagramLayout";
 import { Appear, Heading, Lines, Page, useAppear } from "../parts";
 import { accent, theme } from "../theme";
-import { revealAt } from "../timing";
+import type { Reveal } from "../timing";
 import type { DiagramScreen } from "../types";
 
 const { colors, line, motion, weights } = theme;
@@ -28,21 +28,27 @@ const Link: React.FC<{ link: PlacedLink; at: number }> = ({ link, at }) => {
   );
 };
 
-export const DiagramScene: React.FC<{ screen: DiagramScreen; length: number }> = ({ screen, length }) => {
+export const DiagramScene: React.FC<{ screen: DiagramScreen; reveal: Reveal }> = ({ screen, reveal }) => {
   const { boxes, boxText, links, labels, dense } = useMemo(() => layoutDiagram(screen), [screen]);
-  // Boxes first, in script order, then links in script order, so a path can be followed.
-  const boxAt = (id: string) => revealAt(screen.boxes.findIndex((b) => b.id === id), boxes.length, length, 0.05, 0.38);
-  const linkAt = (i: number) => revealAt(i, links.length, length, 0.45, 0.82);
+  // A link appears when it is spoken. Boxes come early, one by one, so the narration has
+  // something to point at, and always before the first link that needs them.
+  const label = (id: string) => screen.boxes.find((b) => b.id === id)!.label;
+  const linkTimes = reveal(screen.arrows.map((a) => `${label(a.from)} ${label(a.to)} ${a.label ?? ""}`), { from: 0.45, to: 0.82, kind: "links" }).map((t) => Math.max(t, 24));
+  const boxTimes = reveal(screen.boxes.map(() => ""), { from: 0.04, to: 0.3 });
+  const boxAt = (id: string) => {
+    const needed = linkTimes.filter((_, i) => screen.arrows[i].from === id || screen.arrows[i].to === id);
+    return Math.max(0, Math.min(boxTimes[screen.boxes.findIndex((b) => b.id === id)], ...needed.map((t) => t - 16)));
+  };
   return (
     <Page>
       <Heading text={screen.heading} height={dense ? 90 : undefined} max={dense ? 68 : undefined} />
       <svg width={theme.width} height={theme.height} style={{ position: "absolute" }}>
         {links.map((link, i) => (
-          <Link key={i} link={link} at={linkAt(i)} />
+          <Link key={i} link={link} at={linkTimes[i]} />
         ))}
       </svg>
       {labels.map((l) => (
-        <Appear key={l.link} at={linkAt(l.link) + 10} style={{ position: "absolute", left: l.x, top: l.y, width: l.w, height: l.h, textAlign: "center", background: l.onLine ? colors.background : undefined }}>
+        <Appear key={l.link} at={linkTimes[l.link] + 10} style={{ position: "absolute", left: l.x, top: l.y, width: l.w, height: l.h, textAlign: "center", background: l.onLine ? colors.background : undefined }}>
           <Lines fitted={l.text} />
         </Appear>
       ))}
